@@ -1,0 +1,25 @@
+[package]
+name = "cratestore"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "AppImagePool-style desktop store for Rust crates installed through rustpack (libcosmic GUI)"
+
+[dependencies]
+cratestore-core = { path = "../cratestore-core" }
+# libcosmic is NOT on crates.io — it ships from git (pop-os/libcosmic).
+# Pinned to the exact rev Frost uses (ecc5fe4, 2026-11-12): the v0.12
+# tag fails to resolve (its wgpu git pin needs a `web-sys` feature no
+# published web-sys has); this rev resolves and is already cached in
+# this VM (~/.cargo/git/checkouts/libcosmic-41009aea1d72760b/ecc5fe4).
+# `winit` + `tokio` are the window + executor; `multi-window` matches
+# Frost's feature set so the resolved tree is identical. `wgpu` is
+# REQUIRED, not optional: without it libcosmic defaults to transparent
+# windows and on X11 winit picks a depth-32 TrueColor visual, which
+# the tiny-skia fallback surface rejects (same finding as Frost).
+libcosmic = { git = "https://github.com/pop-os/libcosmic", rev = "ecc5fe4164e1c9024b932382d24ea41f24147e75", default-features = false, features = ["winit", "tokio", "multi-window", "wgpu"] }
+# GL-backend probe (same approach as Frost, Round 16): wgpu 28 is
+# already in the tree via libcosmic, so this unifies to the same
+# version; futures-executor only provides `block_on` for the probe.
+wgpu = "28"
+futures-executor = "0.3"
