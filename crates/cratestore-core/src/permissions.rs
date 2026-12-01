@@ -4,7 +4,7 @@
 //! Serialized form matches the `rustpack permissions get/set --json`
 //! document exactly (same fields, kebab-case `network`, lowercase
 //! `access`, env as names only). rustpack stores these permissions
-//! in the deployed app's `rustpack.toml` `[permissions]` section —
+//! in the deployed app's `flatpack.toml` `[permissions]` section —
 //! the GUI never reads or writes that file itself; it only ever
 //! sends this model to the CLI.
 //!
@@ -157,7 +157,7 @@ mod tests {
 
     #[test]
     fn permissions_missing_fields_default() {
-        // A rustpack.toml with only [permissions] network = "none" must parse.
+        // A flatpack.toml with only [permissions] network = "none" must parse.
         let p: Permissions = toml::from_str("network = \"none\"\n").unwrap();
         assert_eq!(p.network, NetworkPermission::None);
         assert!(p.filesystem.is_empty());

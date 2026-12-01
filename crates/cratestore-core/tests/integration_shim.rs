@@ -347,7 +347,7 @@ fn real_binary_e2e_install_list_run_permissions_uninstall() {
     };
     let home = std::env::var_os("HOME").expect("HOME must be set");
     let demo = PathBuf::from(&home).join("workspace/rustpack/examples/hello-rustpack");
-    if !demo.join("rustpack.toml").is_file() {
+    if !demo.join("flatpack.toml").is_file() {
         eprintln!("SKIP e2e: demo dir missing: {}", demo.display());
         return;
     }

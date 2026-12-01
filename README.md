@@ -2,7 +2,7 @@
 
 AppImagePool-style desktop app for browsing crates.io and installing
 Rust crates through [rustpack](https://github.com/infektedpc/rustpack)
-(a Rust-native app runtime for Linux). Native GUI
+(a Flatpak-like app runtime for Linux, specific to Rust). Native GUI
 built with [libcosmic](https://github.com/pop-os/libcosmic) 1.0.0
 (the COSMIC toolkit), dark theme. This is v3: the libcosmic UI is
 unchanged from v2 (the AppImagePool-style restyle of the egui/eframe
@@ -66,7 +66,7 @@ crates.io client, store reader, and manifest editor.
 
 This crate is a frontend over rustpack, not a second implementation
 of it. **Nothing in the GUI reads `~/.local/share/rustpack`, parses
-a `rustpack.toml`, or calls crates.io directly.** Every operation
+a `flatpack.toml`, or calls crates.io directly.** Every operation
 goes through the `rustpack` CLI as JSON (`api_version: 1`, documented
 in the [rustpack README](../rustpack/README.md)); the only
 rustpack code the GUI links is none at all — it spawns the binary.
@@ -122,13 +122,13 @@ Reference facts that used to live here (kept for the reader):
   `~/workspace/rustpack/target/debug/rustpack`, then
   `~/workspace/rustpack/target/release/rustpack`.
 - rustpack itself stores permissions in the deployed app's
-  `rustpack.toml` `[permissions]` section — that file is rustpack's
+  `flatpack.toml` `[permissions]` section — that file is rustpack's
   business, never this GUI's.
 
 ## Layout
 
 ```text
-cratestore/
+rustpack-cratestore/
   Cargo.toml                    # workspace
   crates/
     cratestore-core/            # library: no GUI, fully tested (v3 rewire:
@@ -169,7 +169,7 @@ package if it is missing).
 
 ```sh
 export PATH="$HOME/.cargo/bin:$PATH"
-cd ~/workspace/cratestore
+cd ~/workspace/rustpack-cratestore
 
 # Headless self-check (no window): loads the installed store, tries
 # crates.io, prints counts, exits 0.
@@ -238,7 +238,7 @@ after that the build is cached in `target/`. The debug binary is
   `io.crates.cowsay 0.14.0`, `run` prints the cow ("Moo!"),
   uninstall leaves the list empty.
 - **No direct store access**: `grep` over `crates/` for
-  `~/.local/share/rustpack`, `rustpack.toml`, `Store::`, `ureq`
+  `~/.local/share/rustpack`, `flatpack.toml`, `Store::`, `ureq`
   finds only doc comments stating the GUI does NOT read them, and
   one test comment. `ureq` is gone from the workspace — the GUI
   makes no HTTP calls at all (rustpack's curl-based client does).

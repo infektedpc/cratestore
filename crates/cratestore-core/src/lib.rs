@@ -15,7 +15,7 @@
 //! - launch: [`process::ProcessManager`] spawns `rustpack run`
 //!
 //! Nothing in here reads `~/.local/share/rustpack`, parses a
-//! `rustpack.toml`, or calls crates.io directly. What stays here is
+//! `flatpack.toml`, or calls crates.io directly. What stays here is
 //! genuinely GUI-side: the catalogue types and the offline curated
 //! fallback list ([`catalog`]), the permissions editor model
 //! ([`permissions`]), the install-state machine ([`state`]), the

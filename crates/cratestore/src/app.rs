@@ -5,7 +5,7 @@
 //! [`cratestore_core::RustpackCli`] (`search`/`info`/`list`/
 //! `permissions get|set`/`install`/`uninstall` as JSON, launch via
 //! `rustpack run`). Nothing here reads the store directory or a
-//! `rustpack.toml` directly.
+//! `flatpack.toml` directly.
 //!
 //! Header: search field (left), Browse / Installed / Downloads
 //! segmented tabs (center). Left sidebar: Explore + crate categories.

@@ -5,7 +5,7 @@
 //! search go through `rustpack search --json`, detail through
 //! `rustpack info --json` (see [`crate::client`]). This module only
 //! defines the shapes the GUI renders and the sort orders it offers.
-//! No HTTP, no store paths, no `rustpack.toml` — nothing in here
+//! No HTTP, no store paths, no `flatpack.toml` — nothing in here
 //! touches the network or the disk.
 
 /// Sort orders the UI offers, mapped to the crates.io `sort` param
